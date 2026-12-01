@@ -1,0 +1,11 @@
+# The deployable site is the Vite + React app in frontend/.
+# The FastAPI backend in backend/ is a separate Python service and is not part of this build.
+[build]
+  base = "frontend"
+  # Install from the lockfile first so the Vite CLI is always available,
+  # even in deploy flows that skip Netlify's automatic dependency install.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
